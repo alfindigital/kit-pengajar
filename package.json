@@ -1,0 +1,13 @@
+{
+  "name": "kit-pengajar",
+  "version": "1.0.0",
+  "description": "Soal A dan B dengan kunci, slide dari kerangka, pencarian rekaman kelas, dan petunjuk bergambar. Jalan di browser, data tetap di perangkatmu.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "node tools/serve.js",
+    "icons": "node tools/make-icons.js"
+  }
+}

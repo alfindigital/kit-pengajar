@@ -1,0 +1,23 @@
+{
+  "name": "Kit Pengajar",
+  "short_name": "Kit Pengajar",
+  "description": "Soal, slide, indeks rekaman, dan petunjuk layar untuk pengajar. Data tetap di perangkatmu.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f3ec",
+  "theme_color": "#1f4a3b",
+  "lang": "id",
+  "dir": "ltr",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Buat soal", "short_name": "Soal", "url": "./#/soal" },
+    { "name": "Slide", "short_name": "Slide", "url": "./#/slide" }
+  ]
+}
