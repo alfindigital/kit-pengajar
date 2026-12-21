@@ -2,7 +2,7 @@
 
 Empat alat untuk guru, pelatih, dan pemilik kursus: paket soal A dan B dengan kunci yang bisa diperiksa, slide dari kerangka, pencarian di rekaman kelas, dan petunjuk bergambar. Jalan di browser, tanpa akun, tanpa AI, dan tidak ada berkas yang diunggah.
 
-**Coba langsung:** DEMO_URL
+**Coba langsung:** https://kit-pengajar.pages.dev
 
 ## Yang bisa dilakukan
 

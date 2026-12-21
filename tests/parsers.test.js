@@ -154,3 +154,18 @@ test('kotak penutup, urutan langkah, ukuran gambar, dan CSV', () => {
   for (const bad of ['=1+1', '+62', '-2', '@x', ' =x', '\t=x']) assert.ok(csvEscape(bad).replace(/^"/, '').startsWith("'"), bad);
   assert.equal(toCsv([['a,b', 'c"d']]), '\uFEFF"a,b","c""d"\r\n');
 });
+
+test('baris mirip pilihan di pembahasan ditolak, tidak diam-diam menjadi pilihan baru', () => {
+  const bank = 'Soal: Contoh bakteri usus?\nA. Escherichia\nB. Ragi\nC. Jamur\nD. Virus\nKunci: A\nPembahasan: Bakteri usus besar.\nE. coli hidup di usus.\n';
+  const r = parseBank(bank);
+  assert.equal(r.questions.length, 0);
+  assert.equal(r.errors[0].line, 8);
+  const joined = parseBank(bank.replace('besar.\nE. coli', 'besar. E. coli'));
+  assert.equal(joined.errors.length, 0);
+  assert.equal(joined.questions[0].options.length, 4);
+});
+
+test('pilihan "bukan salah satu di atas" dan sejenisnya tidak diacak', () => {
+  for (const o of ['Bukan salah satu di atas', 'Tidak satu pun benar', 'Bukan semuanya', 'Kedua jawaban benar']) assert.equal(isPositional(['x', 'y', o]), true, o);
+  assert.equal(isPositional(['Semua makhluk hidup', 'Kucing', 'Batu']), false);
+});

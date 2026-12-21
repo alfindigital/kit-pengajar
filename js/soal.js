@@ -12,7 +12,8 @@ const POSITIONAL = [
   /\btidak ada\b.*\b(benar|salah|tepat|di atas|jawaban|pilihan|opsi)\b/i,
   /\b(di atas|di bawah)\b.*\b(benar|salah|tepat|saja)\b/i,
   /\b(jawaban|pilihan|opsi|pernyataan)\b.*\b(di atas|di bawah)\b/i,
-  /\bkedua(-duanya|nya)? (benar|salah|tepat)\b/i,
+  /\bkedua(-duanya|nya)?\b.*\b(benar|salah|tepat)\b/i,
+  /\b(bukan|tidak)\b.*\b(salah satu(nya)?|satu ?pun|semua(nya)?)\b/i,
   /^\(?[A-F]\)?(\s*(,|dan|&|atau)\s*\(?[A-F]\)?)+(\s+(benar|salah|saja|tepat))*\.?$/,
   /(^|[\s(])[A-F]\)?(\s*(,(\s*(dan|atau))?|dan|&|atau)\s*\(?[A-F]\)?)+\s+([Bb]enar|[Ss]alah|[Ss]aja|[Tt]epat)\b/,
 ];
@@ -93,6 +94,8 @@ export function parseBank(text) {
     } else if (!q) {
       errors.push({ line: n, message: `Baris ini di luar soal mana pun: "${line.slice(0, 60)}". Soal diawali "Soal:".` });
     } else if ((m = line.match(/^([A-Za-z])\s*[.)](?:\s+(.*))?$/))) {
+      // "E. coli ..." di pembahasan jangan diam-diam menjadi pilihan E
+      if (q.explain) q.problems.push({ line: n, message: `Baris ini terbaca sebagai pilihan jawaban, padahal ditulis sesudah pembahasan: "${line.slice(0, 60)}". Pindahkan pilihan ke atas kunci, atau gabungkan kalimatnya ke baris pembahasan.` });
       q.options.push({ letter: m[1].toUpperCase(), text: (m[2] || '').trim(), line: n });
       last = '';
     } else if ((m = line.match(/^(kunci|jawaban)\s*:\s*(.*)$/i))) {
