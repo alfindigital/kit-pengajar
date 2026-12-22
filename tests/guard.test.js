@@ -7,7 +7,11 @@ const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const list = (dir) => readdirSync(new URL(dir + '/', root)).map((f) => `${dir}/${f}`);
 const js = list('js');
-const all = [...js, ...list('css'), ...list('tests'), ...list('tools'), 'index.html', 'sw.js', 'manifest.webmanifest', '_headers', 'README.md', 'package.json', 'LICENSE'];
+const src = readdirSync(new URL('src/', root), { recursive: true }).filter((f) => /\.\w+$/.test(f)).map((f) => `src/${f.replaceAll('\\', '/')}`);
+// Halaman jadi. Alamat situs sendiri dan schema.org di dalamnya cuma keterangan, bukan permintaan keluar.
+const HALAMAN = 'dist/index.html';
+const tanpaAlamatSendiri = (f) => read(f).replaceAll(/https:\/\/kit-pengajar\.pages\.dev|https:\/\/schema\.org/g, '');
+const all = [...js, ...src, 'astro.config.mjs', HALAMAN, ...list('css'), ...list('tests'), ...list('tools'), 'sw.js', 'manifest.webmanifest', '_headers', 'README.md', 'package.json', 'LICENSE'];
 
 test('tidak ada innerHTML, eval, penulisan HTML mentah, atau atribut style', () => {
   for (const f of js) assert.doesNotMatch(read(f), /innerHTML|outerHTML|insertAdjacentHTML|DOMParser|document\.write|\beval\(|new Function|[{,]\s*style:|setAttribute\(['"]style/, f);
@@ -18,8 +22,8 @@ test('tidak ada em dash di berkas mana pun', () => {
 });
 
 test('tidak ada permintaan keluar: satu-satunya alamat luar adalah tautan YouTube yang diklik pengguna', () => {
-  for (const f of [...js, ...list('css'), 'index.html', 'manifest.webmanifest']) {
-    const urls = (read(f).match(/https?:\/\/[^\s'"`)]+/g) || []).filter((u) => !u.startsWith('https://www.youtube.com/watch?v='));
+  for (const f of [...js, ...list('css'), HALAMAN, 'manifest.webmanifest']) {
+    const urls = (tanpaAlamatSendiri(f).match(/https?:\/\/[^\s'"`)]+/g) || []).filter((u) => !u.startsWith('https://www.youtube.com/watch?v='));
     assert.deepEqual(urls, [], f);
     assert.doesNotMatch(read(f), /XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bfetch\(|@import|url\(/, f);
   }
@@ -27,14 +31,14 @@ test('tidak ada permintaan keluar: satu-satunya alamat luar adalah tautan YouTub
 
 test('CSP ketat di halaman dan header', () => {
   const want = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
-  assert.ok(read('index.html').includes(`content="${want}"`));
+  assert.ok(read(HALAMAN).includes(`content="${want}"`));
   assert.ok(read('_headers').includes(`Content-Security-Policy: ${want}; frame-ancestors 'none'`));
-  assert.doesNotMatch(read('index.html'), /<script(?![^>]*src=)|\son\w+=|\sstyle=/);
+  assert.doesNotMatch(read(HALAMAN), /<script(?![^>]*(?:src=|ld\+json))|\son\w+=|\sstyle=/);
 });
 
 test('service worker menyimpan semua berkas aplikasi', () => {
   const sw = read('sw.js');
-  for (const f of [...js, 'css/style.css', 'index.html', 'manifest.webmanifest', ...list('icons')]) assert.ok(sw.includes(`'${f}'`), f);
+  for (const f of [...js, 'css/style.css', 'manifest.webmanifest', ...list('icons')]) assert.ok(sw.includes(`'/${f}'`), f);
 });
 
 test('gambar hanya ditulis lewat jalur yang sudah dibakar', () => {

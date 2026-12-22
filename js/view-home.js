@@ -4,23 +4,17 @@ import { store, hooks, theme } from './ctx.js';
 import { decodeImage } from './images.js';
 import { todayISO } from './format.js';
 import { MAX_BACKUP_CHARS } from './backup.js';
+import { BERANDA, TOOLS } from './beranda.js';
 import { drafts, dropDrafts, media as screenMedia } from './view-petunjuk.js';
 import { media as recordingMedia } from './view-rekaman.js';
-
-const TOOLS = [
-  ['soal', 'Pembuat Soal', 'Tes paket A dan B dengan kunci yang bisa diperiksa.'],
-  ['slide', 'Slide Pengajar', 'Kerangka jadi slide, plus cek waktu sesi.'],
-  ['rekaman', 'Indeks Rekaman', 'Cari ucapan di rekaman kelas dan lompat ke detiknya.'],
-  ['petunjuk', 'Petunjuk Layar', 'Tangkapan layar jadi petunjuk bergambar.'],
-];
 
 export function viewHome() {
   return [
     h('div', { class: 'welcome' },
-      h('h1', {}, 'Siapkan kelas tanpa akun dan tanpa unggah berkas'),
-      h('p', {}, 'Empat alat untuk guru, pelatih, dan pemilik kursus. Semuanya jalan di perangkatmu, tanpa AI.')),
+      h('h1', {}, BERANDA.h1),
+      h('p', {}, BERANDA.p)),
     h('ol', { class: 'toc' }, TOOLS.map(([href, name, line]) => h('li', {}, h('a', { href: '#/' + href }, h('strong', {}, name), h('span', {}, line))))),
-    hint('Pekerjaanmu tersimpan di browser ini saja. Buat cadangan di menu Data sebelum ganti perangkat.'),
+    hint(BERANDA.hint),
   ];
 }
 

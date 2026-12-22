@@ -1,12 +1,15 @@
 // Service worker: simpan berkas aplikasi supaya bisa dibuka tanpa internet.
-// Naikkan VERSI setiap kali berkas aplikasi berubah.
-const VERSI = 'kit-pengajar-v1';
+// Naikkan VERSI setiap kali berkas aplikasi atau daftar halaman berubah.
+const VERSI = 'kit-pengajar-v2';
 const BERKAS = [
-  './', 'index.html', 'css/style.css', 'manifest.webmanifest',
-  'js/app.js', 'js/backup.js', 'js/ctx.js', 'js/format.js', 'js/images.js', 'js/pecahan.js', 'js/petunjuk.js', 'js/rekaman.js',
-  'js/sample.js', 'js/slide.js', 'js/soal.js', 'js/store.js', 'js/ui.js',
-  'js/view-home.js', 'js/view-petunjuk.js', 'js/view-rekaman.js', 'js/view-slide.js', 'js/view-soal.js',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
+  '/', '/soal-paket-a-b/', '/slide-dari-kerangka/', '/cari-rekaman-kelas/',
+  '/petunjuk-bergambar/',
+  '/manifest.webmanifest', '/css/style.css', '/js/app.js', '/js/backup.js', '/js/beranda.js',
+  '/js/ctx.js', '/js/format.js', '/js/images.js', '/js/pecahan.js', '/js/petunjuk.js',
+  '/js/rekaman.js', '/js/sample.js', '/js/slide.js', '/js/soal.js', '/js/store.js',
+  '/js/ui.js', '/js/view-home.js', '/js/view-petunjuk.js', '/js/view-rekaman.js', '/js/view-slide.js',
+  '/js/view-soal.js',
+  '/icons/apple-touch-icon.png', '/icons/favicon-32.png', '/icons/icon-192.png', '/icons/icon-512.png',
 ];
 
 self.addEventListener('install', (e) => {
@@ -37,6 +40,10 @@ self.addEventListener('fetch', (e) => {
         if (res.ok) { const copy = res.clone(); caches.open(VERSI).then((c) => c.put(req, copy)); }
         return res;
       })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('index.html')))
+      .catch(async () => {
+        // Hanya dari versi ini, supaya halaman dan skripnya selalu sepasang.
+        const c = await caches.open(VERSI);
+        return (await c.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' && (await c.match('/'))) || Response.error();
+      })
   );
 });
