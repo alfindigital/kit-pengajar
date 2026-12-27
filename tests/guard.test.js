@@ -57,6 +57,18 @@ test('membuka atau menutup contoh tidak membuang draf gambar pekerjaan asli', ()
   }
 });
 
+test('koreksi satu lembar tidak menulis data, mengirim formulir, atau mencetak penilaian', () => {
+  const logic = read('js/koreksi.js');
+  const view = read('js/view-koreksi.js');
+  for (const code of [logic, view]) {
+    assert.doesNotMatch(code, /localStorage|sessionStorage|indexedDB|document\.cookie|\.save\(|\bcommit\(|\.setItem\(|navigator\.clipboard|download\(|\.backup\(|h\('form'|type: 'file'/);
+  }
+  assert.match(view, /autocomplete: 'off'/);
+  assert.match(view, /studentPage\(/);
+  assert.doesNotMatch(view, /keyPage|printNow|\.innerHTML/);
+  assert.match(view, /pagehide/);
+});
+
 test('lembar siswa di halaman tidak membaca kunci', () => {
   const view = read('js/view-soal.js');
   const page = view.slice(view.indexOf('function studentPage'), view.indexOf('function keyPage'));

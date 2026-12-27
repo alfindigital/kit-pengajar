@@ -1,6 +1,6 @@
 // Service worker: simpan berkas aplikasi supaya bisa dibuka tanpa internet.
 // Naikkan VERSI setiap kali berkas aplikasi atau daftar halaman berubah.
-const VERSI = 'kit-pengajar-v2';
+const VERSI = 'kit-pengajar-v3';
 const BERKAS = [
   '/', '/soal-paket-a-b/', '/slide-dari-kerangka/', '/cari-rekaman-kelas/',
   '/petunjuk-bergambar/',
@@ -8,7 +8,7 @@ const BERKAS = [
   '/js/ctx.js', '/js/format.js', '/js/images.js', '/js/pecahan.js', '/js/petunjuk.js',
   '/js/rekaman.js', '/js/sample.js', '/js/slide.js', '/js/soal.js', '/js/store.js',
   '/js/ui.js', '/js/view-home.js', '/js/view-petunjuk.js', '/js/view-rekaman.js', '/js/view-slide.js',
-  '/js/view-soal.js',
+  '/js/view-soal.js', '/js/koreksi.js', '/js/view-koreksi.js',
   '/icons/apple-touch-icon.png', '/icons/favicon-32.png', '/icons/icon-192.png', '/icons/icon-512.png',
 ];
 

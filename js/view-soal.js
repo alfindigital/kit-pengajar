@@ -1,5 +1,5 @@
 // Halaman Pembuat Soal.
-import { h, button, hint, actions, pageHead, section, help, field, textInput, textArea, toast, printNow } from './ui.js';
+import { h, button, link, hint, actions, pageHead, section, help, field, textInput, textArea, toast, printNow } from './ui.js';
 import { store, commit, hooks, say } from './ctx.js';
 import { OPS, LEVELS, MAX_GENERATED } from './pecahan.js';
 import { parseBank, buildTest, studentSheet, keySheet, settingsKey, LETTERS, MAX_BANK } from './soal.js';
@@ -22,15 +22,16 @@ function sheetHead(paket, title) {
   return h('header', { class: 'sheet__head' }, h('h2', {}, paket.title), h('p', { class: 'sheet__packet' }, title));
 }
 
-function studentPage(paket, name) {
+export function studentPage(paket, name, { english = false, anonymous = false } = {}) {
   return h('article', { class: 'sheet' },
-    sheetHead(paket, `Paket ${name}`),
-    h('p', { class: 'sheet__id' }, h('span', {}, 'Nama: ______________________'), h('span', {}, 'Kelas: ______'), h('span', {}, 'Tanggal: ______')),
+    sheetHead(paket, (english ? 'Version ' : 'Paket ') + name),
+    h('p', { class: 'sheet__id' }, !anonymous && h('span', {}, 'Nama: ______________________'),
+      h('span', {}, english ? 'Class: ______' : 'Kelas: ______'), h('span', {}, english ? 'Date: ______' : 'Tanggal: ______')),
     h('ol', { class: 'questions' }, studentSheet(paket, name).map((q) => h('li', {},
       h('p', { class: 'pre' }, rich(q.kind, q.text)),
       q.options.length
         ? h('ol', { class: q.kind === 'pecahan' ? 'options options--row' : 'options' }, q.options.map((o, i) => h('li', {}, h('span', { class: 'letter' }, LETTERS[i] + '.'), h('span', {}, rich(q.kind, o)))))
-        : h('p', { class: 'answerline' }, 'Jawab: ______________')))));
+        : h('p', { class: 'answerline' }, english ? 'Answer: ______________' : 'Jawab: ______________')))));
 }
 
 function keyPage(paket, name) {
@@ -82,6 +83,7 @@ export function view() {
     if (!paket) { result.replaceChildren(); return; }
     const print = (ids, label) => button(label, () => printNow(pages(paket, ids)));
     result.replaceChildren(section(`Hasil: ${paket.questions.length} soal`,
+      actions(link('Cocokkan nomor dan periksa jawaban', '#/koreksi', 'btn--primary')),
       h('p', { class: 'note' }, 'Periksa semua soal dan kuncinya sebelum dipakai. Aplikasi ini tidak menjamin kesesuaian dengan kurikulum.'),
       h('div', { class: 'seg', role: 'group', 'aria-label': 'Lembar yang ditampilkan' }, Object.entries(PAGES).map(([id, [label]]) => h('button', {
         type: 'button', class: 'btn', 'aria-pressed': String(id === shown), onclick: () => { shown = id; showResult(); result.querySelector('[aria-pressed="true"]').focus(); },
@@ -118,7 +120,8 @@ export function view() {
   showResult();
   return [
     pageHead('Pembuat Soal', button('Coba contoh', async () => { await store.startSample(TOOL, sampleSoal()); hooks.render(); })),
-    h('p', {}, 'Buat tes paket A dan B dengan kunci yang bisa kamu periksa. Pecahan otomatis dan soal buatanmu boleh dicampur.'),
+    h('p', {}, 'Campur soal pecahan dan soal buatanmu. Pilihan ganda bisa langsung diperiksa.'),
+    actions(link('Coba koreksi A/B', '#/koreksi/contoh'), data.paket && link('Periksa paket terakhir', '#/koreksi')),
     field('Judul tes', textInput(data.title, (v) => { data.title = v; changed(); }, { maxlength: 200, placeholder: 'Ulangan harian 2' })),
     section('1. Pecahan otomatis',
       hint('Tidak butuh pecahan? Biarkan semua jenis tidak dicentang.'),

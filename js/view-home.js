@@ -14,6 +14,8 @@ export function viewHome() {
       h('h1', {}, BERANDA.h1),
       h('p', {}, BERANDA.p)),
     h('ol', { class: 'toc' }, TOOLS.map(([href, name, line]) => h('li', {}, h('a', { href: '#/' + href }, h('strong', {}, name), h('span', {}, line))))),
+    actions(h('a', { class: 'btn', href: '#/koreksi/contoh' }, BERANDA.demo),
+      h('a', { class: 'btn', lang: 'en', href: '#/grade/demo' }, BERANDA.demoEn)),
     hint(BERANDA.hint),
   ];
 }

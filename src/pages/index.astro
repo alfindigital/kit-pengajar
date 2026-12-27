@@ -11,7 +11,7 @@ import { BERANDA as AWAL, TOOLS } from '../../js/beranda.js';
 <Dasar judul={BERANDA.judul} deskripsi={BERANDA.deskripsi} jalur="/" ld={skemaBeranda()} aplikasi={modulAplikasi()}>
   <Kepala />
   <div id="banners" class="banners no-print"></div>
-  <main id="main" class="no-print" tabindex="-1"><div class="welcome"><h1>{AWAL.h1}</h1><p>{AWAL.p}</p></div><ol class="toc">{TOOLS.map(([ke, nama, baris]) => <li><a href={`#/${ke}`}><strong>{nama}</strong><span>{baris}</span></a></li>)}</ol><p class="hint">{AWAL.hint}</p></main>
+  <main id="main" class="no-print" tabindex="-1"><div class="welcome"><h1>{AWAL.h1}</h1><p>{AWAL.p}</p></div><ol class="toc">{TOOLS.map(([ke, nama, baris]) => <li><a href={`#/${ke}`}><strong>{nama}</strong><span>{baris}</span></a></li>)}</ol><div class="actions"><a class="btn" href="#/koreksi/contoh">{AWAL.demo}</a><a class="btn" lang="en" href="#/grade/demo">{AWAL.demoEn}</a></div><p class="hint">{AWAL.hint}</p></main>
   <noscript><p class="banner">Kit Pengajar butuh JavaScript aktif di browser.</p></noscript>
   <Beranda />
   <dialog id="dlg" class="no-print"></dialog>

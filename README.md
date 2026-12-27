@@ -2,7 +2,18 @@
 
 Empat alat untuk guru, pelatih, dan pemilik kursus: paket soal A dan B dengan kunci yang bisa diperiksa, slide dari kerangka, pencarian di rekaman kelas, dan petunjuk bergambar. Jalan di browser, tanpa akun, tanpa AI, dan tidak ada berkas yang diunggah.
 
-**Coba langsung:** https://kit-pengajar.pages.dev
+[Buka Kit Pengajar](https://kit-pengajar.pages.dev/) · [Coba koreksi A/B](https://kit-pengajar.pages.dev/#/koreksi/contoh) · [Try grading in English](https://kit-pengajar.pages.dev/#/grade/demo)
+
+## Periksa satu lembar pilihan ganda
+
+1. Di Pembuat Soal, buat paket A dan B. Pilih **Cocokkan nomor dan periksa jawaban**.
+2. Pilih paket yang tertera di lembar siswa. Setiap baris menunjukkan soal yang sama di kedua paket, beserta nomor dan kuncinya.
+3. Tulis satu huruf per soal sesuai urutan. Pakai `-` untuk soal yang dilewati agar jawaban berikutnya tetap pada nomornya.
+4. Tekan **Periksa**. Catat nilai lalu tekan **Kosongkan** sebelum memeriksa lembar berikutnya.
+
+Coba **Pakai contoh**. Jawaban `DCBAACBD` mendapat **8/8** di A dan **3/8** di B. Soal A1 berkunci D sama dengan B7 berkunci C.
+
+The grading screen and sample questions are available in English. Your own questions stay in their original language. The test builder is in Indonesian.
 
 ## Yang bisa dilakukan
 
@@ -23,7 +34,8 @@ Tiap alat punya "Coba contoh" berisi data karangan yang terpisah dari pekerjaanm
 
 ## Privasi
 
-- Teks disimpan di `localStorage`, gambar di IndexedDB, keduanya di browser perangkatmu. Tidak ada server, akun, iklan, atau pelacak.
+- Aplikasi tidak meminta nama siswa saat koreksi. Jawaban dan nilai hanya tampil di halaman itu. Keduanya hilang saat keluar atau memuat ulang.
+- Paket soal dan pekerjaan guru disimpan di `localStorage`, gambar di IndexedDB. Keduanya berada di browser perangkatmu. Tidak ada akun, iklan, atau pelacak.
 - Aplikasi hanya memuat berkasnya sendiri. YouTube baru dibuka kalau kamu menekan tautannya.
 - Video dan audio dibaca langsung dari perangkat, tidak disalin.
 
@@ -39,12 +51,12 @@ Tiap alat punya "Coba contoh" berisi data karangan yang terpisah dari pekerjaanm
 - **Tidak ada ekspor PPTX.** Slide hanya bisa dipresentasikan di browser, dicetak, atau disimpan PDF.
 - **Tidak ada transkripsi otomatis.** Transkripnya harus kamu siapkan sendiri.
 - **Tidak menjamin kesesuaian kurikulum.** Periksa soal sebelum dipakai. Soal otomatis hanya pecahan.
-- **Tidak ada ujian daring** dan tidak ada data siswa.
+- **Tidak ada ujian daring.** Jika ada soal isian, kamu tetap bisa mencocokkan nomor dan memeriksa lembar secara manual.
 - Pengacakan paket tidak membaca arti soal. Soal yang merujuk nomor soal lain ("lihat soal nomor 3") akan salah. Kunci urutan pilihan otomatis hanya mengenali frasa umum; tulis "Urutan: tetap" kalau ragu, lalu periksa paket B.
 - **Satu perangkat, satu browser.** Tidak ada sinkron. Kalau data browser dihapus, pekerjaanmu hilang kecuali ada cadangan JSON.
 - Data tidak dienkripsi. Siapa pun yang bisa membuka browsermu bisa membacanya, begitu juga berkas cadangan.
 - Video dan audio perlu dipilih lagi sesudah halaman dimuat ulang. Format yang bisa diputar tergantung browser.
-- Diuji di browser berbasis Chromium di komputer. Safari, Firefox, HP asli, dan hasil cetak di kertas belum diuji.
+- [Uji koreksi](docs/VERIFY.md) memakai Chromium di desktop, simulasi layar HP dan cetak PDF. Safari, Firefox, HP fisik dan cetak kertas belum diuji.
 
 ## Jalankan di komputer sendiri
 
@@ -61,7 +73,7 @@ npm test         # rakit, lalu semua tes
 
 Service worker hanya aktif lewat `http://localhost` atau HTTPS.
 
-Logika ada di `js/pecahan.js`, `js/soal.js`, `js/slide.js`, `js/rekaman.js`, `js/petunjuk.js`, `js/backup.js`, `js/store.js`; antarmuka di `js/app.js`, `js/ui.js`, dan `js/view-*.js`.
+Logika ada di `js/pecahan.js`, `js/soal.js`, `js/koreksi.js`, `js/slide.js`, `js/rekaman.js`, `js/petunjuk.js`, `js/backup.js` dan `js/store.js`. Antarmuka ada di `js/app.js`, `js/ui.js` dan `js/view-*.js`.
 
 ## Mengubah isi
 

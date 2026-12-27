@@ -24,6 +24,27 @@ export function sampleSoal() {
   return data;
 }
 
+// Hanya contoh bawaan yang diterjemahkan. Isi paket milik guru selalu dipertahankan.
+export function gradingExample(english) {
+  const { paket } = sampleSoal();
+  if (!english) return paket;
+  paket.title = 'Example: Grade 5 practice';
+  const science = [
+    ['Water turning into vapour when heated is called ...', ['Condensation', 'Evaporation', 'Freezing', 'Melting']],
+    ['Which of these are sources of surface water?', ['Rivers', 'Lakes', 'Both are correct']],
+  ];
+  for (const q of paket.questions) {
+    if (q.kind === 'pecahan') {
+      q.text = q.text.replace(/^Hitunglah (.+)\. Tulis hasilnya dalam bentuk paling sederhana\.$/, 'Calculate $1. Give your answer in simplest form.')
+        .replace(/^Tulis (.+) dalam bentuk paling sederhana\.$/, 'Simplify $1.');
+    } else {
+      [q.text, q.options] = science.shift();
+      q.answerText = q.options[q.answer];
+    }
+  }
+  return paket;
+}
+
 export const SLIDE_FORMAT = `# Kelas menyeduh kopi
 Menit: 5
 - Kenalan dan tujuan hari ini

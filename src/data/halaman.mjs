@@ -39,7 +39,7 @@ export const BERANDA = {
     {
       h2: 'Yang bisa kamu siapkan',
       ul: [
-        'Ulangan dengan paket A dan B, lengkap dengan lembar kunci terpisah.',
+        'Buat soal paket A dan B, cocokkan nomornya, lalu periksa satu lembar pilihan ganda.',
         'Slide dari kerangka teks, plus cek apakah waktunya muat di satu sesi.',
         'Daftar bab dan klip dari rekaman kelas yang sudah punya transkrip.',
         'Petunjuk langkah demi langkah dari tangkapan layar.',
@@ -56,7 +56,7 @@ export const BERANDA = {
   ],
   tanyaJawab: [
     ['Apakah soalnya dibuat oleh AI?', 'Tidak. Soal pecahan disusun dengan hitungan bilangan bulat, jadi kuncinya bisa diperiksa langkah demi langkah.'],
-    ['Apakah data siswa dikumpulkan?', 'Tidak. Tidak ada data siswa, akun, atau ujian daring.'],
+    ['Apakah jawaban siswa disimpan?', 'Tidak. Kamu bisa memeriksa satu lembar tanpa nama. Jawaban dan nilai hilang saat kamu keluar dari halaman koreksi.'],
     ['Bisa dipakai di kelas tanpa internet?', 'Bisa, sesudah halamannya pernah dibuka sekali dengan internet.'],
   ],
 };
@@ -86,6 +86,14 @@ export const HALAMAN = [
           nama: 'Contoh soal pecahan di dua paket', kepala: ['Soal', 'Jawaban dan pembahasan', 'Letak'],
           baris: pecahan.map(([q, i]) => [q.text, `${q.answerText}. ${q.explain}`, `${letak('A', i)}; ${letak('B', i)}`]),
         },
+      },
+      {
+        h2: 'Cara memeriksa satu lembar',
+        p: [
+          'Setelah membuat paket, pilih "Cocokkan nomor dan periksa jawaban". Pilih paket yang tertulis di lembar siswa. Setiap baris memperlihatkan nomor dan kunci untuk soal yang sama di kedua paket.',
+          'Untuk paket pilihan ganda, tulis satu huruf per nomor. Pakai tanda strip (-) bila siswa melewati soal. Tekan "Periksa". Setelah mencatat nilai, tekan "Kosongkan" sebelum memeriksa lembar berikutnya.',
+          'Jika ada soal isian, cocokkan nomor lalu periksa sendiri. Jawaban dan nilai siswa tidak masuk ke cadangan.',
+        ],
       },
       { h2: 'Cara menulis soal sendiri', p: ['Tulis dengan format ini di bank soal. Pembahasan, topik, dan sumber boleh dikosongkan.'], pre: BANK_FORMAT },
     ],

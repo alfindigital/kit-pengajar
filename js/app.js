@@ -2,6 +2,7 @@
 import { h, button, link, pageHead, toast } from './ui.js';
 import { store, images, hooks, theme } from './ctx.js';
 import * as soal from './view-soal.js';
+import { viewCorrection } from './view-koreksi.js';
 import * as slide from './view-slide.js';
 import * as rekaman from './view-rekaman.js';
 import * as petunjuk from './view-petunjuk.js';
@@ -11,7 +12,11 @@ const main = document.getElementById('main');
 const banners = document.getElementById('banners');
 const printArea = document.getElementById('print');
 const TOOLS = { soal, slide, rekaman, petunjuk };
-const ROUTES = { '': viewHome, soal: soal.view, slide: slide.view, rekaman: rekaman.view, petunjuk: petunjuk.view, data: viewData };
+const ROUTES = {
+  '': viewHome, soal: soal.view, slide: slide.view, rekaman: rekaman.view, petunjuk: petunjuk.view, data: viewData,
+  koreksi: (sub) => viewCorrection(false, sub === 'contoh'),
+  grade: (sub) => viewCorrection(true, sub === 'demo'),
+};
 
 let currentHash = null;
 let route = '';
@@ -79,7 +84,8 @@ window.addEventListener('storage', (e) => {
   if (e.key === 'kitpengajar:tema') return theme.apply();
   if (store.unsaved || document.getElementById('dlg').open || petunjuk.drafts.size) return;
   store.load();
-  render();
+  if (hooks.keepOnStorage?.()) renderBanners();
+  else render();
 });
 window.addEventListener('beforeprint', () => {
   if (!printArea.childElementCount) printArea.replaceChildren(...[TOOLS[route]?.printDefault() || []].flat(9).filter(Boolean));
