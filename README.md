@@ -2,7 +2,7 @@
 
 Empat alat untuk guru, pelatih, dan pemilik kursus: paket soal A dan B dengan kunci yang bisa diperiksa, slide dari kerangka, pencarian di rekaman kelas, dan petunjuk bergambar. Jalan di browser, tanpa akun, tanpa AI, dan tidak ada berkas yang diunggah.
 
-[Buka Kit Pengajar](https://kit-pengajar.pages.dev/) · [Coba koreksi A/B](https://kit-pengajar.pages.dev/#/koreksi/contoh) · [Try grading in English](https://kit-pengajar.pages.dev/#/grade/demo)
+[Buka Kit Pengajar](https://mengajar.web.id/) · [Coba koreksi A/B](https://mengajar.web.id/#/koreksi/contoh) · [Try grading in English](https://mengajar.web.id/#/grade/demo)
 
 ## Periksa satu lembar pilihan ganda
 

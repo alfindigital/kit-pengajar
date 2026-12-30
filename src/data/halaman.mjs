@@ -8,7 +8,7 @@ import { sampleSoal, sampleSlide, sampleRekaman, SAMPLE_STEPS, SAMPLE_GUIDE, BAN
 
 export const NAMA = 'Kit Pengajar';
 export const IKON_TEKS = 'Kit Pengajar';
-export const SITUS = 'https://kit-pengajar.pages.dev';
+export const SITUS = 'https://mengajar.web.id';
 export const WARNA = '#1f4a3b';
 export const TEMA = 'light dark';
 export const KATEGORI = 'EducationalApplication';
